@@ -58,3 +58,16 @@ tl;dr: we passed an object to the constructor that we thought it expected but it
 
 * SecurityContexts
 * Resources / Limits
+
+
+-----
+
+Update 2022-02-23
+
+`targetPort` does not support Strings but Strings are valid according to K8s docs.
+
+> Port definitions in Pods have names, and you can reference these names in the `targetPort` attribute of a Service. 
+
+https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service
+
+Problem encountered in this manifest: https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/kubeStateMetrics-service.yaml
