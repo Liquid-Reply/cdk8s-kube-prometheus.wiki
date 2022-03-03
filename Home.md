@@ -73,3 +73,9 @@ https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-serv
 Problem encountered in this manifest: https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/kubeStateMetrics-service.yaml
 
 Same Manifest has another unexpected behaviour. `type:` defaults to `ClusterIP` and therefore is not written in the original manifest file. cdk8s does generate it though. How is cdk8s handling defaults? When do they get generated and when not?
+
+-----
+
+Update 2022-03-03
+
+Can't seem to be able to add `automountServiceAccountToken: false` to a service account in cdk8s plus, encountered in https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/nodeExporter-serviceAccount.yaml
