@@ -9,9 +9,13 @@ How can I check if my manifest is correct when I have different input parameters
 console.log() gives no output when called inside an `addDeployment()` function.  
 How do you log? Is there a right way?
 
+**Answer:** `ts-node src/main.ts`
+
 ## Source Mappings
 
 Can we get the source mappings from somewhere to look up implementation?
+
+**Answer:** actual source code is not available but exceptions and errors should be linked to source
 
 ## Unclear usage of constructors
 
