@@ -83,3 +83,43 @@ Same Manifest has another unexpected behaviour. `type:` defaults to `ClusterIP` 
 Update 2022-03-03
 
 Can't seem to be able to add `automountServiceAccountToken: false` to a service account in cdk8s plus, encountered in https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/nodeExporter-serviceAccount.yaml
+
+-----
+
+Update 2022-03-11 
+
+`cdk8s import` for multiple files with the same group does not seem to work properly or only "inconvenient".  
+I tried to import `*CustomResourceDefinition.yaml` files from [https://github.com/prometheus-operator/kube-prometheus/tree/main/manifests/setup](https://github.com/prometheus-operator/kube-prometheus/tree/main/manifests/setup).
+
+```
+❯ cdk8s import --language typescript ../../../prometheus-operator/kube-prometheus/manifests/setup/*CustomResourceDefinition.yaml
+Importing resources, this may take a few moments...
+monitoring.coreos.com
+  monitoring.coreos.com/alertmanagerconfig
+```
+
+Also importing the YAML files one by one always overwrote the generated `monitoring.coreos.com.ts` file.
+
+I had to make a multi manifest file first:
+
+```
+~/src/github.com/prometheus-operator/kube-prometheus/manifests/setup on main                                                                                                                                                                                                                                
+❯ for f in `ls -1 *CustomRe*`; do cat $f >> all.yaml; echo "---" >> all.yaml; done
+
+~/src/github.com/prometheus-operator/kube-prometheus/manifests/setup on main ?1                                                                                                                                                                                                                             
+❯ -                                                              
+~/src/github.com/Liquid-Reply/cdk8s-kube-prometheus/src
+
+~/src/github.com/Liquid-Reply/cdk8s-kube-prometheus/src on main ?1                                                                                                                                                                                                                                          
+❯ cdk8s import --language typescript ../../../prometheus-operator/kube-prometheus/manifests/setup/all.yaml
+Importing resources, this may take a few moments...
+monitoring.coreos.com
+  monitoring.coreos.com/alertmanager
+  monitoring.coreos.com/alertmanagerconfig
+  monitoring.coreos.com/podmonitor
+  monitoring.coreos.com/probe
+  monitoring.coreos.com/prometheus
+  monitoring.coreos.com/prometheusrule
+  monitoring.coreos.com/servicemonitor
+  monitoring.coreos.com/thanosruler
+```
