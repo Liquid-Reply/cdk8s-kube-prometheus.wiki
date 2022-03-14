@@ -86,7 +86,7 @@ Can't seem to be able to add `automountServiceAccountToken: false` to a service 
 
 -----
 
-Update 2022-03-11 
+## Importing CRDs
 
 `cdk8s import` for multiple files with the same group does not seem to work properly or only "inconvenient".  
 I tried to import `*CustomResourceDefinition.yaml` files from [https://github.com/prometheus-operator/kube-prometheus/tree/main/manifests/setup](https://github.com/prometheus-operator/kube-prometheus/tree/main/manifests/setup).
