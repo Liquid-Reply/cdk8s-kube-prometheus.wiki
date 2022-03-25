@@ -1,5 +1,3 @@
-# Often used k8s objects
-
 ## [Workload Resources](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/)
 
 - Pod
